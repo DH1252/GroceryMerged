@@ -1,0 +1,51 @@
+# Python & virtual environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local ML caches (Hugging Face Hub & AMD ROCm MIOpen kernels)
+.cache/
+
+# Raw & cleaned image datasets (too large for git)
+/train/
+/val/
+/test/
+/data_clean/
+
+# Model checkpoints, weights & binary caches (keep lightweight charts/reports in outputs/)
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+*.npy
+*.npz
+outputs/**/_cache/
+outputs/**/*_tmp.*
+# Uncomment the line below if you also want to ignore all generated charts & evaluation reports:
+# /outputs/
+
+# IDE, OS & temporary files
+.vscode/
+.idea/
+*.swp
+*.swo
+*.log
+*.tmp
+Thumbs.db
+Desktop.ini
+.DS_Store

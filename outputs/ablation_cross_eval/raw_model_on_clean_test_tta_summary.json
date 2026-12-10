@@ -1,0 +1,372 @@
+{
+  "n_samples": 989,
+  "n_classes_present": 104,
+  "tta": true,
+  "loss": 0.25464,
+  "top1": 0.9666,
+  "top5": 0.9949,
+  "macro_f1": 0.9775,
+  "weighted_f1": 0.9661,
+  "macro_recall": 0.978,
+  "by_source": {
+    "freiburg": {
+      "n_samples": 446,
+      "n_classes": 23,
+      "top1": 0.9372,
+      "top5": 0.9888,
+      "macro_f1": 0.9412,
+      "macro_recall": 0.943
+    },
+    "klasson": {
+      "n_samples": 543,
+      "n_classes": 81,
+      "top1": 0.9908,
+      "top5": 1.0,
+      "macro_f1": 0.9878,
+      "macro_recall": 0.9879
+    }
+  },
+  "by_coarse": {
+    "Fruit": {
+      "n_samples": 237,
+      "n_classes": 28,
+      "top1": 0.9916,
+      "top5": 1.0,
+      "macro_f1": 0.9883,
+      "macro_recall": 0.9901
+    },
+    "Packages": {
+      "n_samples": 175,
+      "n_classes": 31,
+      "top1": 0.9829,
+      "top5": 1.0,
+      "macro_f1": 0.9787,
+      "macro_recall": 0.9774
+    },
+    "Vegetables": {
+      "n_samples": 131,
+      "n_classes": 22,
+      "top1": 1.0,
+      "top5": 1.0,
+      "macro_f1": 1.0,
+      "macro_recall": 1.0
+    },
+    "freiburg": {
+      "n_samples": 446,
+      "n_classes": 23,
+      "top1": 0.9372,
+      "top5": 0.9888,
+      "macro_f1": 0.9412,
+      "macro_recall": 0.943
+    }
+  },
+  "worst_15_classes": [
+    {
+      "label_id": 79,
+      "label": "Yoggi-Vanilla-Yoghurt",
+      "source": "klasson",
+      "coarse": "Packages",
+      "support": 4,
+      "correct": 2,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667
+    },
+    {
+      "label_id": 86,
+      "label": "chocolate",
+      "source": "freiburg",
+      "coarse": "freiburg",
+      "support": 31,
+      "correct": 23,
+      "precision": 0.8846,
+      "recall": 0.7419,
+      "f1": 0.807
+    },
+    {
+      "label_id": 94,
+      "label": "oil",
+      "source": "freiburg",
+      "coarse": "freiburg",
+      "support": 14,
+      "correct": 11,
+      "precision": 0.9167,
+      "recall": 0.7857,
+      "f1": 0.8462
+    },
+    {
+      "label_id": 78,
+      "label": "Yoggi-Strawberry-Yoghurt",
+      "source": "klasson",
+      "coarse": "Packages",
+      "support": 7,
+      "correct": 7,
+      "precision": 0.7778,
+      "recall": 1.0,
+      "f1": 0.875
+    },
+    {
+      "label_id": 99,
+      "label": "sugar",
+      "source": "freiburg",
+      "coarse": "freiburg",
+      "support": 12,
+      "correct": 11,
+      "precision": 0.8462,
+      "recall": 0.9167,
+      "f1": 0.88
+    },
+    {
+      "label_id": 35,
+      "label": "God-Morgon-Orange-Juice",
+      "source": "klasson",
+      "coarse": "Packages",
+      "support": 5,
+      "correct": 4,
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.8889
+    },
+    {
+      "label_id": 53,
+      "label": "Papaya",
+      "source": "klasson",
+      "coarse": "Fruit",
+      "support": 4,
+      "correct": 4,
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.8889
+    },
+    {
+      "label_id": 100,
+      "label": "tea",
+      "source": "freiburg",
+      "coarse": "freiburg",
+      "support": 28,
+      "correct": 26,
+      "precision": 0.8667,
+      "recall": 0.9286,
+      "f1": 0.8966
+    },
+    {
+      "label_id": 59,
+      "label": "Pomegranate",
+      "source": "klasson",
+      "coarse": "Fruit",
+      "support": 6,
+      "correct": 5,
+      "precision": 1.0,
+      "recall": 0.8333,
+      "f1": 0.9091
+    },
+    {
+      "label_id": 95,
+      "label": "pasta",
+      "source": "freiburg",
+      "coarse": "freiburg",
+      "support": 17,
+      "correct": 15,
+      "precision": 0.9375,
+      "recall": 0.8824,
+      "f1": 0.9091
+    },
+    {
+      "label_id": 36,
+      "label": "God-Morgon-Orange-Red-Grapefruit-Juice",
+      "source": "klasson",
+      "coarse": "Packages",
+      "support": 5,
+      "correct": 5,
+      "precision": 0.8333,
+      "recall": 1.0,
+      "f1": 0.9091
+    },
+    {
+      "label_id": 101,
+      "label": "tomato_sauce",
+      "source": "freiburg",
+      "coarse": "freiburg",
+      "support": 17,
+      "correct": 16,
+      "precision": 0.8889,
+      "recall": 0.9412,
+      "f1": 0.9143
+    },
+    {
+      "label_id": 98,
+      "label": "spices",
+      "source": "freiburg",
+      "coarse": "freiburg",
+      "support": 20,
+      "correct": 19,
+      "precision": 0.9048,
+      "recall": 0.95,
+      "f1": 0.9268
+    },
+    {
+      "label_id": 84,
+      "label": "cereal",
+      "source": "freiburg",
+      "coarse": "freiburg",
+      "support": 28,
+      "correct": 26,
+      "precision": 0.9286,
+      "recall": 0.9286,
+      "f1": 0.9286
+    },
+    {
+      "label_id": 83,
+      "label": "candy",
+      "source": "freiburg",
+      "coarse": "freiburg",
+      "support": 37,
+      "correct": 35,
+      "precision": 0.9211,
+      "recall": 0.9459,
+      "f1": 0.9333
+    }
+  ],
+  "top_20_confusions": [
+    {
+      "true_label": "Yoggi-Vanilla-Yoghurt",
+      "pred_label": "Yoggi-Strawberry-Yoghurt",
+      "count": 2,
+      "true_source": "klasson",
+      "pred_source": "klasson"
+    },
+    {
+      "true_label": "chocolate",
+      "pred_label": "candy",
+      "count": 2,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "chocolate",
+      "pred_label": "spices",
+      "count": 2,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "God-Morgon-Orange-Juice",
+      "pred_label": "God-Morgon-Orange-Red-Grapefruit-Juice",
+      "count": 1,
+      "true_source": "klasson",
+      "pred_source": "klasson"
+    },
+    {
+      "true_label": "Golden-Delicious",
+      "pred_label": "Papaya",
+      "count": 1,
+      "true_source": "klasson",
+      "pred_source": "klasson"
+    },
+    {
+      "true_label": "Pomegranate",
+      "pred_label": "Lime",
+      "count": 1,
+      "true_source": "klasson",
+      "pred_source": "klasson"
+    },
+    {
+      "true_label": "candy",
+      "pred_label": "cereal",
+      "count": 1,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "candy",
+      "pred_label": "chocolate",
+      "count": 1,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "cereal",
+      "pred_label": "chocolate",
+      "count": 1,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "cereal",
+      "pred_label": "pasta",
+      "count": 1,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "chocolate",
+      "pred_label": "cake",
+      "count": 1,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "chocolate",
+      "pred_label": "tea",
+      "count": 1,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "chocolate",
+      "pred_label": "coffee",
+      "count": 1,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "chocolate",
+      "pred_label": "cereal",
+      "count": 1,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "coffee",
+      "pred_label": "chocolate",
+      "count": 1,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "flour",
+      "pred_label": "sugar",
+      "count": 1,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "jam",
+      "pred_label": "tomato_sauce",
+      "count": 1,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "nuts",
+      "pred_label": "soda",
+      "count": 1,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "oil",
+      "pred_label": "beans",
+      "count": 1,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "oil",
+      "pred_label": "tomato_sauce",
+      "count": 1,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    }
+  ]
+}

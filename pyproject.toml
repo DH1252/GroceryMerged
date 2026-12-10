@@ -1,0 +1,26 @@
+[project]
+name = "grocery-merged-seresnext50"
+version = "0.1.0"
+description = "Dataset cleaning and SE-ResNeXt50 fine-tuning pipeline for GroceryMerged (104 classes)"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "timm>=1.0.15",
+    "huggingface-hub>=0.28.0",
+    "safetensors>=0.4.5",
+    "pillow>=10.4.0",
+    "numpy>=2.0.0",
+    "pandas>=2.2.0",
+    "scikit-learn>=1.5.0",
+    "matplotlib>=3.9.0",
+    "tqdm>=4.66.0",
+    "pyyaml>=6.0.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

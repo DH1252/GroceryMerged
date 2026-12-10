@@ -1,0 +1,372 @@
+{
+  "n_samples": 2931,
+  "n_classes_present": 104,
+  "tta": false,
+  "loss": 0.44648,
+  "top1": 0.9365,
+  "top5": 0.998,
+  "macro_f1": 0.942,
+  "weighted_f1": 0.9364,
+  "macro_recall": 0.9448,
+  "by_source": {
+    "freiburg": {
+      "n_samples": 446,
+      "n_classes": 23,
+      "top1": 0.9395,
+      "top5": 0.9933,
+      "macro_f1": 0.9413,
+      "macro_recall": 0.9427
+    },
+    "klasson": {
+      "n_samples": 2485,
+      "n_classes": 81,
+      "top1": 0.936,
+      "top5": 0.9988,
+      "macro_f1": 0.9422,
+      "macro_recall": 0.9453
+    }
+  },
+  "by_coarse": {
+    "Fruit": {
+      "n_samples": 1117,
+      "n_classes": 28,
+      "top1": 0.897,
+      "top5": 0.9991,
+      "macro_f1": 0.9068,
+      "macro_recall": 0.9058
+    },
+    "Packages": {
+      "n_samples": 781,
+      "n_classes": 31,
+      "top1": 0.9808,
+      "top5": 0.9987,
+      "macro_f1": 0.9775,
+      "macro_recall": 0.9813
+    },
+    "Vegetables": {
+      "n_samples": 587,
+      "n_classes": 22,
+      "top1": 0.9506,
+      "top5": 0.9983,
+      "macro_f1": 0.9377,
+      "macro_recall": 0.945
+    },
+    "freiburg": {
+      "n_samples": 446,
+      "n_classes": 23,
+      "top1": 0.9395,
+      "top5": 0.9933,
+      "macro_f1": 0.9413,
+      "macro_recall": 0.9427
+    }
+  },
+  "worst_15_classes": [
+    {
+      "label_id": 28,
+      "label": "Floury-Potato",
+      "source": "klasson",
+      "coarse": "Vegetables",
+      "support": 16,
+      "correct": 14,
+      "precision": 0.56,
+      "recall": 0.875,
+      "f1": 0.6829
+    },
+    {
+      "label_id": 38,
+      "label": "Golden-Delicious",
+      "source": "klasson",
+      "coarse": "Fruit",
+      "support": 45,
+      "correct": 32,
+      "precision": 0.7442,
+      "recall": 0.7111,
+      "f1": 0.7273
+    },
+    {
+      "label_id": 4,
+      "label": "Anjou",
+      "source": "klasson",
+      "coarse": "Fruit",
+      "support": 35,
+      "correct": 22,
+      "precision": 0.88,
+      "recall": 0.6286,
+      "f1": 0.7333
+    },
+    {
+      "label_id": 66,
+      "label": "Satsumas",
+      "source": "klasson",
+      "coarse": "Fruit",
+      "support": 68,
+      "correct": 42,
+      "precision": 0.9333,
+      "recall": 0.6176,
+      "f1": 0.7434
+    },
+    {
+      "label_id": 51,
+      "label": "Orange",
+      "source": "klasson",
+      "coarse": "Fruit",
+      "support": 56,
+      "correct": 50,
+      "precision": 0.641,
+      "recall": 0.8929,
+      "f1": 0.7463
+    },
+    {
+      "label_id": 67,
+      "label": "Solid-Potato",
+      "source": "klasson",
+      "coarse": "Vegetables",
+      "support": 27,
+      "correct": 19,
+      "precision": 0.9048,
+      "recall": 0.7037,
+      "f1": 0.7917
+    },
+    {
+      "label_id": 33,
+      "label": "Ginger",
+      "source": "klasson",
+      "coarse": "Vegetables",
+      "support": 15,
+      "correct": 11,
+      "precision": 0.9167,
+      "recall": 0.7333,
+      "f1": 0.8148
+    },
+    {
+      "label_id": 12,
+      "label": "Arla-Sour-Cream",
+      "source": "klasson",
+      "coarse": "Packages",
+      "support": 18,
+      "correct": 17,
+      "precision": 0.7391,
+      "recall": 0.9444,
+      "f1": 0.8293
+    },
+    {
+      "label_id": 6,
+      "label": "Arla-Ecological-Sour-Cream",
+      "source": "klasson",
+      "coarse": "Packages",
+      "support": 23,
+      "correct": 17,
+      "precision": 1.0,
+      "recall": 0.7391,
+      "f1": 0.85
+    },
+    {
+      "label_id": 39,
+      "label": "Granny-Smith",
+      "source": "klasson",
+      "coarse": "Fruit",
+      "support": 58,
+      "correct": 55,
+      "precision": 0.7746,
+      "recall": 0.9483,
+      "f1": 0.8527
+    },
+    {
+      "label_id": 63,
+      "label": "Red-Grapefruit",
+      "source": "klasson",
+      "coarse": "Fruit",
+      "support": 34,
+      "correct": 32,
+      "precision": 0.7805,
+      "recall": 0.9412,
+      "f1": 0.8533
+    },
+    {
+      "label_id": 94,
+      "label": "oil",
+      "source": "freiburg",
+      "coarse": "freiburg",
+      "support": 14,
+      "correct": 12,
+      "precision": 0.8571,
+      "recall": 0.8571,
+      "f1": 0.8571
+    },
+    {
+      "label_id": 47,
+      "label": "Mango",
+      "source": "klasson",
+      "coarse": "Fruit",
+      "support": 31,
+      "correct": 26,
+      "precision": 0.8966,
+      "recall": 0.8387,
+      "f1": 0.8667
+    },
+    {
+      "label_id": 86,
+      "label": "chocolate",
+      "source": "freiburg",
+      "coarse": "freiburg",
+      "support": 31,
+      "correct": 26,
+      "precision": 0.8966,
+      "recall": 0.8387,
+      "f1": 0.8667
+    },
+    {
+      "label_id": 99,
+      "label": "sugar",
+      "source": "freiburg",
+      "coarse": "freiburg",
+      "support": 12,
+      "correct": 10,
+      "precision": 0.9091,
+      "recall": 0.8333,
+      "f1": 0.8696
+    }
+  ],
+  "top_20_confusions": [
+    {
+      "true_label": "Satsumas",
+      "pred_label": "Orange",
+      "count": 26,
+      "true_source": "klasson",
+      "pred_source": "klasson"
+    },
+    {
+      "true_label": "Golden-Delicious",
+      "pred_label": "Granny-Smith",
+      "count": 13,
+      "true_source": "klasson",
+      "pred_source": "klasson"
+    },
+    {
+      "true_label": "Anjou",
+      "pred_label": "Golden-Delicious",
+      "count": 9,
+      "true_source": "klasson",
+      "pred_source": "klasson"
+    },
+    {
+      "true_label": "Royal-Gala",
+      "pred_label": "Pink-Lady",
+      "count": 8,
+      "true_source": "klasson",
+      "pred_source": "klasson"
+    },
+    {
+      "true_label": "Solid-Potato",
+      "pred_label": "Floury-Potato",
+      "count": 8,
+      "true_source": "klasson",
+      "pred_source": "klasson"
+    },
+    {
+      "true_label": "Arla-Ecological-Sour-Cream",
+      "pred_label": "Arla-Sour-Cream",
+      "count": 6,
+      "true_source": "klasson",
+      "pred_source": "klasson"
+    },
+    {
+      "true_label": "Orange",
+      "pred_label": "Red-Grapefruit",
+      "count": 6,
+      "true_source": "klasson",
+      "pred_source": "klasson"
+    },
+    {
+      "true_label": "Cantaloupe",
+      "pred_label": "Galia-Melon",
+      "count": 5,
+      "true_source": "klasson",
+      "pred_source": "klasson"
+    },
+    {
+      "true_label": "Anjou",
+      "pred_label": "Mango",
+      "count": 3,
+      "true_source": "klasson",
+      "pred_source": "klasson"
+    },
+    {
+      "true_label": "Arla-Medium-Fat-Milk",
+      "pred_label": "Arla-Ecological-Medium-Fat-Milk",
+      "count": 3,
+      "true_source": "klasson",
+      "pred_source": "klasson"
+    },
+    {
+      "true_label": "Honeydew-Melon",
+      "pred_label": "Galia-Melon",
+      "count": 3,
+      "true_source": "klasson",
+      "pred_source": "klasson"
+    },
+    {
+      "true_label": "Lemon",
+      "pred_label": "Lime",
+      "count": 3,
+      "true_source": "klasson",
+      "pred_source": "klasson"
+    },
+    {
+      "true_label": "Lemon",
+      "pred_label": "Satsumas",
+      "count": 3,
+      "true_source": "klasson",
+      "pred_source": "klasson"
+    },
+    {
+      "true_label": "Yoggi-Strawberry-Yoghurt",
+      "pred_label": "Yoggi-Vanilla-Yoghurt",
+      "count": 3,
+      "true_source": "klasson",
+      "pred_source": "klasson"
+    },
+    {
+      "true_label": "Cucumber",
+      "pred_label": "Zucchini",
+      "count": 2,
+      "true_source": "klasson",
+      "pred_source": "klasson"
+    },
+    {
+      "true_label": "Floury-Potato",
+      "pred_label": "Solid-Potato",
+      "count": 2,
+      "true_source": "klasson",
+      "pred_source": "klasson"
+    },
+    {
+      "true_label": "Garlic",
+      "pred_label": "Yellow-Onion",
+      "count": 2,
+      "true_source": "klasson",
+      "pred_source": "klasson"
+    },
+    {
+      "true_label": "Ginger",
+      "pred_label": "Asparagus",
+      "count": 2,
+      "true_source": "klasson",
+      "pred_source": "klasson"
+    },
+    {
+      "true_label": "Granny-Smith",
+      "pred_label": "Golden-Delicious",
+      "count": 2,
+      "true_source": "klasson",
+      "pred_source": "klasson"
+    },
+    {
+      "true_label": "Lemon",
+      "pred_label": "Red-Grapefruit",
+      "count": 2,
+      "true_source": "klasson",
+      "pred_source": "klasson"
+    }
+  ]
+}
