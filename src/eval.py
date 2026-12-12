@@ -30,6 +30,7 @@ from sklearn.metrics import f1_score, precision_recall_fscore_support, recall_sc
 from torch.utils.data import DataLoader
 
 from src.dataset import (
+    EVAL_CROP_MODES,
     IMAGENET_MEAN,
     IMAGENET_STD,
     GroceryCSVDataset,
@@ -192,8 +193,10 @@ def evaluate_model(
     if rows is not None and len(rows) == len(y_true):
         top2_idx = np.argsort(probs_all, axis=1)[:, -2:][:, ::-1]
         for idx, row in enumerate(rows):
-            p1 = int(top2_idx[idx, 0])
-            p2 = int(top2_idx[idx, 1]) if num_classes > 1 else p1
+            # Use the same winner and tie break as the aggregate metrics.
+            p1 = int(y_pred[idx])
+            first = int(top2_idx[idx, 0])
+            p2 = int(top2_idx[idx, 1]) if num_classes > 1 and first == p1 else first
             predictions.append(
                 {
                     "rel_path": row["rel_path"],
@@ -265,7 +268,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--csv", type=Path, default=None, help="Explicit split CSV path (overrides --split)")
     p.add_argument("--classes-csv", type=Path, default=None)
     p.add_argument("--eval-img-size", type=int, default=None)
-    p.add_argument("--eval-crop-mode", type=str, default=None, choices=["squash", "center"])
+    p.add_argument("--eval-crop-mode", choices=EVAL_CROP_MODES)
     p.add_argument("--batch-size", type=int, default=32)
     p.add_argument("--num-workers", type=int, default=0)
     p.add_argument("--pin-memory", action="store_true")

@@ -20,6 +20,31 @@ from torchvision.transforms import functional as TF
 
 IMAGENET_MEAN = (0.485, 0.456, 0.406)
 IMAGENET_STD = (0.229, 0.224, 0.225)
+TRAIN_CROP_MODES = ("random", "fit")
+EVAL_CROP_MODES = ("squash", "center", "fit")
+
+
+class FitToSquare:
+    """Resize the full image proportionally and fill the remaining space from its edges."""
+
+    def __init__(self, size: int) -> None:
+        if size < 1:
+            raise ValueError(f"Image size must be positive, got {size}.")
+        self.size = size
+
+    def __call__(self, img: Image.Image) -> Image.Image:
+        width, height = img.size
+        scale = self.size / max(width, height)
+        resized_w = max(1, round(width * scale))
+        resized_h = max(1, round(height * scale))
+        resized = TF.resize(img, [resized_h, resized_w], interpolation=InterpolationMode.BICUBIC)
+
+        pad_w = self.size - resized_w
+        pad_h = self.size - resized_h
+        if pad_w == 0 and pad_h == 0:
+            return resized
+        left, top = pad_w // 2, pad_h // 2
+        return TF.pad(resized, [left, top, pad_w - left, pad_h - top], padding_mode="edge")
 
 
 class ReflectRandomRotation:
@@ -54,6 +79,8 @@ def build_train_transforms(
     img_size: int = 256,
     mean: tuple[float, float, float] = IMAGENET_MEAN,
     std: tuple[float, float, float] = IMAGENET_STD,
+    *,
+    crop_mode: str = "random",
 ) -> transforms.Compose:
     """Color-safe training augmentations tailored for fine-grained grocery items.
 
@@ -61,15 +88,23 @@ def build_train_transforms(
     limes/lemons, dairy carton bands) and reflection-padded rotation to avoid
     black corner artifacts.
     """
+    framing: Callable[[Image.Image], Image.Image]
+    if crop_mode == "fit":
+        framing = FitToSquare(img_size)
+    elif crop_mode == "random":
+        framing = transforms.RandomResizedCrop(
+            img_size,
+            scale=(0.65, 1.0),
+            ratio=(0.75, 1.33),
+            interpolation=InterpolationMode.BICUBIC,
+            antialias=True,
+        )
+    else:
+        raise ValueError(f"Unsupported training crop mode {crop_mode!r}. Choose from {TRAIN_CROP_MODES}.")
+
     return transforms.Compose(
         [
-            transforms.RandomResizedCrop(
-                img_size,
-                scale=(0.65, 1.0),
-                ratio=(0.75, 1.33),
-                interpolation=InterpolationMode.BICUBIC,
-                antialias=True,
-            ),
+            framing,
             transforms.RandomHorizontalFlip(p=0.5),
             ReflectRandomRotation(degrees=15.0, p=0.5),
             transforms.ColorJitter(brightness=0.2, contrast=0.2, saturation=0.2, hue=0.0),
@@ -87,11 +122,7 @@ def build_eval_transforms(
     mean: tuple[float, float, float] = IMAGENET_MEAN,
     std: tuple[float, float, float] = IMAGENET_STD,
 ) -> transforms.Compose:
-    """Deterministic validation/test transforms.
-
-    crop_mode='squash' preserves full width/height of 16:9 de-letterboxed
-    Freiburg images without cropping packaging labels or re-introducing bars.
-    """
+    """Deterministic validation/test transforms."""
     if crop_mode == "squash":
         resize_ops: list[Any] = [
             transforms.Resize(
@@ -110,8 +141,10 @@ def build_eval_transforms(
             ),
             transforms.CenterCrop(img_size),
         ]
+    elif crop_mode == "fit":
+        resize_ops = [FitToSquare(img_size)]
     else:
-        raise ValueError(f"Unsupported crop_mode: {crop_mode!r} (expected 'squash' or 'center')")
+        raise ValueError(f"Unsupported evaluation crop mode {crop_mode!r}. Choose from {EVAL_CROP_MODES}.")
 
     return transforms.Compose(
         [

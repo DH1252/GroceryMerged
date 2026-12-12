@@ -35,6 +35,8 @@ from timm.loss import SoftTargetCrossEntropy
 from torch.utils.data import DataLoader
 
 from src.dataset import (
+    EVAL_CROP_MODES,
+    TRAIN_CROP_MODES,
     BackgroundPrefetchLoader,
     GroceryCSVDataset,
     build_eval_transforms,
@@ -253,10 +255,17 @@ def train(args: argparse.Namespace) -> dict[str, Any]:
     model.to(device)
     ema = build_ema(model, decay=args.ema_decay, device=device)
 
-    train_tf = build_train_transforms(img_size=args.img_size, mean=norm_mean, std=norm_std)
+    train_crop_mode = getattr(args, "train_crop_mode", "random")
+    eval_crop_mode = args.eval_crop_mode or ("fit" if train_crop_mode == "fit" else "squash")
+    train_tf = build_train_transforms(
+        img_size=args.img_size,
+        mean=norm_mean,
+        std=norm_std,
+        crop_mode=train_crop_mode,
+    )
     eval_tf = build_eval_transforms(
         img_size=args.eval_img_size,
-        crop_mode=args.eval_crop_mode,
+        crop_mode=eval_crop_mode,
         mean=norm_mean,
         std=norm_std,
     )
@@ -335,8 +344,9 @@ def train(args: argparse.Namespace) -> dict[str, Any]:
         "grad_accum": args.grad_accum,
         "effective_batch_size": args.batch_size * args.grad_accum,
         "img_size": args.img_size,
+        "train_crop_mode": train_crop_mode,
         "eval_img_size": args.eval_img_size,
-        "eval_crop_mode": args.eval_crop_mode,
+        "eval_crop_mode": eval_crop_mode,
         "lr": args.lr,
         "head_lr_mult": args.head_lr_mult,
         "weight_decay": args.weight_decay,
@@ -389,6 +399,7 @@ def train(args: argparse.Namespace) -> dict[str, Any]:
     print(
         f"Training {args.model} on {config['device']} | amp={amp_dtype} | "
         f"bs={args.batch_size}x{args.grad_accum}={args.batch_size*args.grad_accum} | "
+        f"train_img={args.img_size}/{train_crop_mode} eval_img={args.eval_img_size}/{eval_crop_mode} | "
         f"sync_step={sync_step} pin_mem={use_pin_memory} | "
         f"train={len(train_ds)}, val={len(val_ds)}, test={len(test_ds)}, classes={num_classes}",
         flush=True,
@@ -556,8 +567,18 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--batch-size", type=int, default=32)
     p.add_argument("--grad-accum", type=int, default=2)
     p.add_argument("--img-size", type=int, default=256)
+    p.add_argument(
+        "--train-crop-mode",
+        choices=TRAIN_CROP_MODES,
+        default="random",
+        help="Use fit to preserve the full image and its aspect ratio during resize.",
+    )
     p.add_argument("--eval-img-size", type=int, default=288)
-    p.add_argument("--eval-crop-mode", type=str, default="squash", choices=["squash", "center"])
+    p.add_argument(
+        "--eval-crop-mode",
+        choices=EVAL_CROP_MODES,
+        help="Defaults to fit with --train-crop-mode fit, or squash with random training crops.",
+    )
     p.add_argument("--lr", type=float, default=1.5e-4)
     p.add_argument("--head-lr-mult", type=float, default=10.0)
     p.add_argument("--weight-decay", type=float, default=1e-2)

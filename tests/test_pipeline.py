@@ -11,15 +11,18 @@ import numpy as np
 import pytest
 import torch
 from PIL import Image
+from torch.utils.data import DataLoader, TensorDataset
 
 from src.clean_dataset import detect_symmetric_gray_letterbox
 from src.dataset import (
+    FitToSquare,
     GroceryCSVDataset,
     ReflectRandomRotation,
     build_eval_transforms,
     build_sqrt_sampler,
     build_train_transforms,
 )
+from src.eval import evaluate_model
 from src.model import build_ema, build_param_groups, create_seresnext50
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -157,6 +160,51 @@ def test_dataset_transforms_and_sqrt_sampler() -> None:
     ratio = float(sampler.weights[asp_idx] / sampler.weights[candy_idx])
     expected = math.sqrt(260.0 / 25.0)
     assert abs(ratio - expected) < 1e-4
+
+
+@pytest.mark.parametrize(
+    ("width", "height", "padding"),
+    [(8, 3, ((2, 3), (0, 0))), (3, 8, ((0, 0), (2, 3))), (8, 8, ((0, 0), (0, 0)))],
+)
+def test_fit_preserves_image_and_extends_edges(
+    width: int, height: int, padding: tuple[tuple[int, int], tuple[int, int]]
+) -> None:
+    pixels = np.arange(width * height * 3, dtype=np.uint8).reshape(height, width, 3)
+    fitted = FitToSquare(8)(Image.fromarray(pixels))
+
+    assert fitted.size == (8, 8)
+    np.testing.assert_array_equal(np.asarray(fitted), np.pad(pixels, (*padding, (0, 0)), mode="edge"))
+
+
+def test_fit_batches_mixed_image_shapes_at_higher_resolution(tmp_path: Path) -> None:
+    Image.new("RGB", (600, 337), "red").save(tmp_path / "wide.png")
+    Image.new("RGB", (10, 900), "green").save(tmp_path / "tall.jpg")
+    manifest = tmp_path / "split.csv"
+    manifest.write_text("rel_path,label_id\nwide.png,0\ntall.jpg,1\n", encoding="utf-8")
+
+    for transform in (build_train_transforms(320, crop_mode="fit"), build_eval_transforms(320, "fit")):
+        dataset = GroceryCSVDataset(tmp_path, manifest, transform=transform)
+        images, labels = next(iter(DataLoader(dataset, batch_size=2)))
+        assert images.shape == (2, 3, 320, 320)
+        assert labels.tolist() == [0, 1]
+        assert torch.isfinite(images).all()
+
+
+def test_tied_predictions_use_the_same_winner_as_metrics() -> None:
+    model = torch.nn.Linear(1, 2, bias=False)
+    with torch.no_grad():
+        model.weight.zero_()
+    loader = DataLoader(TensorDataset(torch.zeros(1, 1), torch.zeros(1, dtype=torch.long)))
+    metadata = {0: {"label": "first"}, 1: {"label": "second"}}
+
+    result = evaluate_model(
+        model, loader, torch.device("cpu"), None, metadata, rows=[{"rel_path": "sample.jpg"}]
+    )
+
+    assert result["summary"]["top1"] == 1.0
+    assert result["predictions"][0]["pred_label"] == "first"
+    assert result["predictions"][0]["top2_label"] == "second"
+    assert result["predictions"][0]["correct"] == 1
 
 
 def test_model_param_groups_and_step() -> None:
