@@ -45,6 +45,7 @@ from src.dataset import (
     load_classes_metadata,
 )
 from src.eval import evaluate_model, resolve_amp_dtype, save_eval_outputs
+from src.experiment import archive_training_reports, file_sha256, reserve_run_dir, snapshot_data, utc_now
 from src.model import (
     DEFAULT_MODEL_NAME,
     build_ema,
@@ -223,6 +224,7 @@ def train_one_epoch(
 
 
 def train(args: argparse.Namespace) -> dict[str, Any]:
+    started_at = utc_now()
     seed_everything(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() and not args.cpu else "cpu")
     if device.type == "cuda":
@@ -232,7 +234,13 @@ def train(args: argparse.Namespace) -> dict[str, Any]:
     use_scaler = amp_dtype == torch.float16
     scaler = torch.amp.GradScaler("cuda", enabled=use_scaler) if device.type == "cuda" else None
 
-    args.output_dir.mkdir(parents=True, exist_ok=True)
+    resuming = args.resume is not None and args.resume.is_file()
+    if resuming:
+        args.output_dir.mkdir(parents=True, exist_ok=True)
+        archive_training_reports(args.output_dir)
+    else:
+        args.output_dir = reserve_run_dir(args.output_dir)
+    print(f"Run directory: {args.output_dir}", flush=True)
 
     train_csv = args.data_dir / f"{args.split_prefix}train.csv"
     val_csv = args.data_dir / f"{args.split_prefix}val.csv"
@@ -273,6 +281,12 @@ def train(args: argparse.Namespace) -> dict[str, Any]:
     train_ds = GroceryCSVDataset(args.data_dir, train_csv, transform=train_tf, only_originals=not args.include_aug)
     val_ds = GroceryCSVDataset(args.data_dir, val_csv, transform=eval_tf, only_originals=True)
     test_ds = GroceryCSVDataset(args.data_dir, test_csv, transform=eval_tf, only_originals=True)
+    datasets = {
+        name: snapshot_data(
+            args.data_dir, dataset.csv_path, classes_csv, dataset.rows, args.output_dir / f"{name}_data.csv"
+        )
+        for name, dataset in (("train", train_ds), ("val", val_ds), ("test", test_ds))
+    }
 
     sampler = build_sqrt_sampler(train_ds.labels, power=args.sampler_power, seed=args.seed) if args.sampler == "sqrt" else None
     drop_last = (args.mixup > 0 or args.cutmix > 0) and (len(train_ds) >= args.batch_size)
@@ -325,6 +339,8 @@ def train(args: argparse.Namespace) -> dict[str, Any]:
     criterion_clean = nn.CrossEntropyLoss(label_smoothing=args.label_smoothing)
 
     config = {
+        "note": getattr(args, "note", ""),
+        "started_at_utc": started_at,
         "model": args.model,
         "pretrained": args.pretrained,
         "num_classes": num_classes,
@@ -334,6 +350,8 @@ def train(args: argparse.Namespace) -> dict[str, Any]:
         "val_csv": str(val_csv),
         "test_csv": str(test_csv),
         "classes_csv": str(classes_csv),
+        "datasets": datasets,
+        "include_aug": args.include_aug,
         "train_samples": len(train_ds),
         "val_samples": len(val_ds),
         "test_samples": len(test_ds),
@@ -343,6 +361,12 @@ def train(args: argparse.Namespace) -> dict[str, Any]:
         "batch_size": args.batch_size,
         "grad_accum": args.grad_accum,
         "effective_batch_size": args.batch_size * args.grad_accum,
+        "max_steps_per_epoch": args.max_steps_per_epoch,
+        "num_workers": args.num_workers,
+        "pin_memory": use_pin_memory,
+        "sync_step": sync_step,
+        "resumed_from": str(args.resume.resolve()) if resuming else None,
+        "resume_checkpoint_sha256": file_sha256(args.resume) if resuming else None,
         "img_size": args.img_size,
         "train_crop_mode": train_crop_mode,
         "eval_img_size": args.eval_img_size,
@@ -377,7 +401,7 @@ def train(args: argparse.Namespace) -> dict[str, Any]:
     history: list[dict[str, Any]] = []
     global_step = 0
 
-    if args.resume is not None and args.resume.exists():
+    if resuming:
         ckpt = torch.load(args.resume, map_location=device, weights_only=False)
         model.load_state_dict(ckpt["model_state_dict"])
         if "ema_state_dict" in ckpt:
@@ -520,7 +544,8 @@ def train(args: argparse.Namespace) -> dict[str, Any]:
         save_training_curves(history, args.output_dir / "training_curves.png")
 
     # Final evaluation of best checkpoint on val and test (standard + hflip TTA)
-    best_ckpt = torch.load(args.output_dir / "best.pt", map_location="cpu", weights_only=False)
+    best_path = args.output_dir / "best.pt"
+    best_ckpt = torch.load(best_path, map_location="cpu", weights_only=False)
     model.load_state_dict(best_ckpt["model_state_dict"])
     model.to(device)
 
@@ -528,9 +553,31 @@ def train(args: argparse.Namespace) -> dict[str, Any]:
     test_std_res = evaluate_model(model, test_loader, device, amp_dtype, classes_meta, tta=False, rows=test_ds.rows)
     test_tta_res = evaluate_model(model, test_loader, device, amp_dtype, classes_meta, tta=True, rows=test_ds.rows)
 
-    save_eval_outputs(val_best_res, args.output_dir, prefix="val_best")
-    save_eval_outputs(test_std_res, args.output_dir, prefix="test_std")
-    save_eval_outputs(test_tta_res, args.output_dir, prefix="test_tta")
+    checkpoint = {
+        "path": str(best_path.resolve()),
+        "sha256": file_sha256(best_path),
+        "epoch": best_ckpt.get("epoch"),
+        "weight_source": best_ckpt.get("best_source"),
+    }
+    settings = {
+        key: config[key]
+        for key in (
+            "model", "eval_img_size", "eval_crop_mode", "norm_mean", "norm_std",
+            "batch_size", "num_workers", "pin_memory", "amp_resolved", "device",
+        )
+    }
+    settings["amp_requested"] = config["amp"]
+    for prefix, split, result in (
+        ("val_best", "val", val_best_res), ("test_std", "test", test_std_res), ("test_tta", "test", test_tta_res)
+    ):
+        run = {
+            "note": config["note"],
+            "started_at_utc": started_at,
+            "checkpoint": checkpoint,
+            "dataset": datasets[split],
+            "settings": {**settings, "tta": result["summary"]["tta"]},
+        }
+        save_eval_outputs(result, args.output_dir, prefix=prefix, run=run)
 
     final_report = {
         "total_train_sec": round(total_time, 1),
@@ -602,6 +649,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--resume", type=Path, default=None)
     p.add_argument("--max-steps-per-epoch", type=int, default=None, help="Optional cap for fast smoke tests")
     p.add_argument("--output-dir", type=Path, default=Path("outputs/seresnext50_clean_primary"))
+    p.add_argument("--note", default="", help="Describe what changed in this training iteration.")
     return p.parse_args()
 
 

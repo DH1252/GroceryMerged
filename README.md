@@ -43,6 +43,21 @@ python -m src.train --split-prefix splits_store_disjoint/merged_ --img-size 320 
 
 Use validation macro-F1 to choose a run and check per-class recall in `val_best_per_class.csv`. If 320 runs out of GPU memory, add `--batch-size 16 --grad-accum 4` to all three commands to keep the batch settings comparable. Raising the input size can preserve detail in images with a higher native resolution.
 
+## Record and compare iterations
+
+Use `--note` on training or evaluation to record what you intended to change. Training writes the selected rows for each split to `train_data.csv`, `val_data.csv`, and `test_data.csv`. Each snapshot includes a SHA-256 fingerprint for every image, so an edit to the image is visible even when its filename stays the same. Each evaluation writes a `*_run.json` with the checkpoint, data fingerprints, and effective settings, alongside its scores and per-image predictions.
+
+To test another image variant with the same checkpoint, supply its data directory and labeled manifest. Keep its label IDs aligned with the checkpoint. Compare two evaluations by passing their file prefixes without the `_summary.json` suffix.
+
+```sh
+python -m src.eval --checkpoint outputs/tuning/fit/best.pt --data-dir data_variant --csv data_variant/test.csv --prefix variant_test --note "Test alternative product crops"
+python -m src.compare_runs outputs/tuning/fit/test_std outputs/tuning/fit/variant_test --output-dir outputs/comparisons/product_crops
+```
+
+`comparison.json` lists settings, data, and metric changes. `prediction_changes.csv` lists added and removed images, label edits, and predictions that improved, regressed, or changed. When the labeled test cohort changes, the report gives top-1 accuracy on the shared images and shows each run's full-set scores separately. Older saved predictions are matched by relative path when their original filenames are unavailable.
+
+If a fresh training run requests an existing directory, it prints a new sibling directory. Repeated standalone evaluations get a numbered prefix. Resuming a completed training run in the same directory archives its previous reports.
+
 ## Citation
 - M. Klasson, C. Zhang, H. Kjellstrom. A Hierarchical Grocery Store Image Dataset with Visual and Semantic Labels. WACV 2019.
 - P. Jund, N. Abdo, A. Eitel, W. Burgard. The Freiburg Groceries Dataset. arXiv:1611.05799, 2016.

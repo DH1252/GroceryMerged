@@ -6,6 +6,7 @@ import argparse
 import csv
 import json
 import os
+import sys
 from collections import Counter
 from contextlib import nullcontext
 from pathlib import Path
@@ -37,6 +38,7 @@ from src.dataset import (
     build_eval_transforms,
     load_classes_metadata,
 )
+from src.experiment import file_sha256, reserve_eval_prefix, snapshot_data, utc_now
 from src.model import DEFAULT_MODEL_NAME, create_seresnext50
 
 
@@ -202,6 +204,8 @@ def evaluate_model(
                     "rel_path": row["rel_path"],
                     "source": row.get("source", ""),
                     "coarse": row.get("coarse", ""),
+                    "orig_split": row.get("orig_split", ""),
+                    "orig_file": row.get("orig_file", ""),
                     "true_label_id": int(y_true[idx]),
                     "true_label": classes_meta.get(int(y_true[idx]), {}).get("label", str(y_true[idx])),
                     "pred_label_id": p1,
@@ -236,7 +240,13 @@ def evaluate_model(
     }
 
 
-def save_eval_outputs(result: dict[str, Any], out_dir: Path, prefix: str = "eval") -> None:
+def save_eval_outputs(
+    result: dict[str, Any],
+    out_dir: Path,
+    prefix: str = "eval",
+    *,
+    run: dict[str, Any] | None = None,
+) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     with open(out_dir / f"{prefix}_summary.json", "w", encoding="utf-8") as f:
         json.dump(result["summary"], f, indent=2)
@@ -247,17 +257,26 @@ def save_eval_outputs(result: dict[str, Any], out_dir: Path, prefix: str = "eval
             writer.writeheader()
             writer.writerows(result["per_class"])
 
-    if result["top_confusions"]:
-        with open(out_dir / f"{prefix}_top_confusions.csv", "w", newline="", encoding="utf-8") as f:
-            writer = csv.DictWriter(f, fieldnames=list(result["top_confusions"][0].keys()))
-            writer.writeheader()
-            writer.writerows(result["top_confusions"])
+    with open(out_dir / f"{prefix}_top_confusions.csv", "w", newline="", encoding="utf-8") as f:
+        fields = ["true_label", "pred_label", "count", "true_source", "pred_source"]
+        writer = csv.DictWriter(f, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(result["top_confusions"])
 
     if result["predictions"]:
         with open(out_dir / f"{prefix}_predictions.csv", "w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=list(result["predictions"][0].keys()))
             writer.writeheader()
             writer.writerows(result["predictions"])
+
+    if run is not None:
+        record_path = out_dir / f"{prefix}_run.json"
+        temporary_path = record_path.with_suffix(".tmp")
+        temporary_path.write_text(
+            json.dumps({**run, "status": "complete", "completed_at_utc": utc_now()}, indent=2),
+            encoding="utf-8",
+        )
+        temporary_path.replace(record_path)
 
 
 def parse_args() -> argparse.Namespace:
@@ -276,12 +295,15 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--tta", action="store_true", help="Enable horizontal-flip TTA")
     p.add_argument("--output-dir", type=Path, default=None)
     p.add_argument("--prefix", type=str, default=None)
+    p.add_argument("--note", default="", help="Describe the dataset or setting being tested.")
     return p.parse_args()
 
 
 def main() -> None:
     args = parse_args()
+    started_at = utc_now()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    checkpoint_sha256 = file_sha256(args.checkpoint)
     ckpt = torch.load(args.checkpoint, map_location="cpu", weights_only=False)
     cfg = ckpt.get("config", {})
 
@@ -303,6 +325,9 @@ def main() -> None:
         std=std,
     )
     ds = GroceryCSVDataset(args.data_dir, csv_path, transform=transform, only_originals=True)
+    out_dir = args.output_dir if args.output_dir is not None else args.checkpoint.parent
+    prefix = reserve_eval_prefix(out_dir, args.prefix or f"eval_{csv_path.stem}{'_tta' if args.tta else ''}")
+    dataset = snapshot_data(args.data_dir, csv_path, classes_csv, ds.rows, out_dir / f"{prefix}_data.csv")
     loader = DataLoader(
         ds,
         batch_size=args.batch_size,
@@ -332,9 +357,34 @@ def main() -> None:
         rows=ds.rows,
     )
 
-    out_dir = args.output_dir if args.output_dir is not None else args.checkpoint.parent
-    prefix = args.prefix or f"eval_{csv_path.stem}{'_tta' if args.tta else ''}"
-    save_eval_outputs(result, out_dir=out_dir, prefix=prefix)
+    run = {
+        "note": args.note,
+        "started_at_utc": started_at,
+        "checkpoint": {
+            "path": str(args.checkpoint.resolve()),
+            "sha256": checkpoint_sha256,
+            "epoch": ckpt.get("epoch"),
+            "weight_source": ckpt.get("best_source"),
+        },
+        "checkpoint_config": cfg,
+        "dataset": dataset,
+        "settings": {
+            "model": model_name,
+            "eval_img_size": eval_img_size,
+            "eval_crop_mode": eval_crop_mode,
+            "norm_mean": mean,
+            "norm_std": std,
+            "batch_size": args.batch_size,
+            "num_workers": args.num_workers,
+            "pin_memory": args.pin_memory and device.type == "cuda",
+            "amp_requested": args.amp,
+            "amp_resolved": str(amp_dtype),
+            "device": torch.cuda.get_device_name(0) if device.type == "cuda" else str(device),
+            "tta": args.tta,
+        },
+    }
+    save_eval_outputs(result, out_dir=out_dir, prefix=prefix, run=run)
+    print(f"Saved evaluation as {out_dir / prefix}", file=sys.stderr)
     print(json.dumps(result["summary"], indent=2))
 
 
