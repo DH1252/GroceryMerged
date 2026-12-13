@@ -1,0 +1,102 @@
+{
+  "before": {
+    "prefix": "outputs\\seresnext50_clean_primary\\test_std",
+    "note": null,
+    "checkpoint": null
+  },
+  "after": {
+    "prefix": "outputs\\convnextv2_tiny_clean_primary\\test_std",
+    "note": null,
+    "checkpoint": null
+  },
+  "training_config_changes": {
+    "amp": {
+      "before": "bf16",
+      "after": "none"
+    },
+    "amp_resolved": {
+      "before": "torch.bfloat16",
+      "after": "None"
+    },
+    "batch_size": {
+      "before": 32,
+      "after": 16
+    },
+    "drop_path_rate": {
+      "before": 0.1,
+      "after": 0.2
+    },
+    "grad_accum": {
+      "before": 2,
+      "after": 4
+    },
+    "head_lr_mult": {
+      "before": 10.0,
+      "after": 5.0
+    },
+    "lr": {
+      "before": 0.00015,
+      "after": 8e-05
+    },
+    "model": {
+      "before": "seresnext50_32x4d.racm_in1k",
+      "after": "convnextv2_tiny.fcmae_ft_in22k_in1k"
+    },
+    "warmup_epochs": {
+      "before": 3,
+      "after": 5
+    },
+    "weight_decay": {
+      "before": 0.01,
+      "after": 0.05
+    }
+  },
+  "training_data_changes": {},
+  "evaluation_settings_changes": {},
+  "evaluation_data_changes": {},
+  "prediction_match_fields": [
+    "rel_path"
+  ],
+  "same_labeled_samples": true,
+  "shared_samples_with_same_label": 989,
+  "prediction_changes": {
+    "fixed": 12,
+    "prediction_changed": 6,
+    "regressed": 1,
+    "unchanged_prediction": 970
+  },
+  "matched_images_with_different_bytes": null,
+  "matched_images_with_different_paths": 0,
+  "top1_on_shared_samples": {
+    "before": 0.9696663296258847,
+    "after": 0.980788675429727,
+    "change_percentage_points": 1.1122
+  },
+  "reported_metrics": {
+    "top1": {
+      "before": 0.9697,
+      "after": 0.9808,
+      "change_percentage_points": 1.11
+    },
+    "top5": {
+      "before": 0.996,
+      "after": 0.997,
+      "change_percentage_points": 0.1
+    },
+    "macro_f1": {
+      "before": 0.9819,
+      "after": 0.9874,
+      "change_percentage_points": 0.55
+    },
+    "weighted_f1": {
+      "before": 0.9696,
+      "after": 0.9805,
+      "change_percentage_points": 1.09
+    },
+    "macro_recall": {
+      "before": 0.9819,
+      "after": 0.9869,
+      "change_percentage_points": 0.5
+    }
+  }
+}

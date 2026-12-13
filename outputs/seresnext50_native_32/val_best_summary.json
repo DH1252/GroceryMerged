@@ -1,0 +1,372 @@
+{
+  "n_samples": 1978,
+  "n_classes_present": 104,
+  "tta": false,
+  "loss": 1.22517,
+  "top1": 0.6673,
+  "top5": 0.8943,
+  "macro_f1": 0.7409,
+  "weighted_f1": 0.6639,
+  "macro_recall": 0.7484,
+  "by_source": {
+    "freiburg": {
+      "n_samples": 894,
+      "n_classes": 23,
+      "top1": 0.4866,
+      "top5": 0.7975,
+      "macro_f1": 0.5042,
+      "macro_recall": 0.5015
+    },
+    "klasson": {
+      "n_samples": 1084,
+      "n_classes": 81,
+      "top1": 0.8164,
+      "top5": 0.9742,
+      "macro_f1": 0.8081,
+      "macro_recall": 0.8186
+    }
+  },
+  "by_coarse": {
+    "Fruit": {
+      "n_samples": 475,
+      "n_classes": 28,
+      "top1": 0.7853,
+      "top5": 0.9726,
+      "macro_f1": 0.7785,
+      "macro_recall": 0.7776
+    },
+    "Packages": {
+      "n_samples": 350,
+      "n_classes": 31,
+      "top1": 0.8771,
+      "top5": 0.9857,
+      "macro_f1": 0.8541,
+      "macro_recall": 0.8736
+    },
+    "Vegetables": {
+      "n_samples": 259,
+      "n_classes": 22,
+      "top1": 0.7915,
+      "top5": 0.9614,
+      "macro_f1": 0.7809,
+      "macro_recall": 0.7931
+    },
+    "freiburg": {
+      "n_samples": 894,
+      "n_classes": 23,
+      "top1": 0.4866,
+      "top5": 0.7975,
+      "macro_f1": 0.5042,
+      "macro_recall": 0.5015
+    }
+  },
+  "worst_15_classes": [
+    {
+      "label_id": 84,
+      "label": "cereal",
+      "source": "freiburg",
+      "coarse": "freiburg",
+      "support": 55,
+      "correct": 18,
+      "precision": 0.2951,
+      "recall": 0.3273,
+      "f1": 0.3103
+    },
+    {
+      "label_id": 96,
+      "label": "rice",
+      "source": "freiburg",
+      "coarse": "freiburg",
+      "support": 30,
+      "correct": 9,
+      "precision": 0.375,
+      "recall": 0.3,
+      "f1": 0.3333
+    },
+    {
+      "label_id": 86,
+      "label": "chocolate",
+      "source": "freiburg",
+      "coarse": "freiburg",
+      "support": 61,
+      "correct": 23,
+      "precision": 0.371,
+      "recall": 0.377,
+      "f1": 0.374
+    },
+    {
+      "label_id": 82,
+      "label": "cake",
+      "source": "freiburg",
+      "coarse": "freiburg",
+      "support": 32,
+      "correct": 14,
+      "precision": 0.359,
+      "recall": 0.4375,
+      "f1": 0.3944
+    },
+    {
+      "label_id": 81,
+      "label": "beans",
+      "source": "freiburg",
+      "coarse": "freiburg",
+      "support": 27,
+      "correct": 9,
+      "precision": 0.5,
+      "recall": 0.3333,
+      "f1": 0.4
+    },
+    {
+      "label_id": 100,
+      "label": "tea",
+      "source": "freiburg",
+      "coarse": "freiburg",
+      "support": 57,
+      "correct": 20,
+      "precision": 0.4762,
+      "recall": 0.3509,
+      "f1": 0.404
+    },
+    {
+      "label_id": 87,
+      "label": "coffee",
+      "source": "freiburg",
+      "coarse": "freiburg",
+      "support": 59,
+      "correct": 24,
+      "precision": 0.4211,
+      "recall": 0.4068,
+      "f1": 0.4138
+    },
+    {
+      "label_id": 90,
+      "label": "flour",
+      "source": "freiburg",
+      "coarse": "freiburg",
+      "support": 22,
+      "correct": 9,
+      "precision": 0.45,
+      "recall": 0.4091,
+      "f1": 0.4286
+    },
+    {
+      "label_id": 93,
+      "label": "nuts",
+      "source": "freiburg",
+      "coarse": "freiburg",
+      "support": 33,
+      "correct": 14,
+      "precision": 0.4516,
+      "recall": 0.4242,
+      "f1": 0.4375
+    },
+    {
+      "label_id": 85,
+      "label": "chips",
+      "source": "freiburg",
+      "coarse": "freiburg",
+      "support": 36,
+      "correct": 16,
+      "precision": 0.4706,
+      "recall": 0.4444,
+      "f1": 0.4571
+    },
+    {
+      "label_id": 95,
+      "label": "pasta",
+      "source": "freiburg",
+      "coarse": "freiburg",
+      "support": 35,
+      "correct": 16,
+      "precision": 0.5,
+      "recall": 0.4571,
+      "f1": 0.4776
+    },
+    {
+      "label_id": 83,
+      "label": "candy",
+      "source": "freiburg",
+      "coarse": "freiburg",
+      "support": 75,
+      "correct": 33,
+      "precision": 0.55,
+      "recall": 0.44,
+      "f1": 0.4889
+    },
+    {
+      "label_id": 94,
+      "label": "oil",
+      "source": "freiburg",
+      "coarse": "freiburg",
+      "support": 29,
+      "correct": 15,
+      "precision": 0.4839,
+      "recall": 0.5172,
+      "f1": 0.5
+    },
+    {
+      "label_id": 97,
+      "label": "soda",
+      "source": "freiburg",
+      "coarse": "freiburg",
+      "support": 35,
+      "correct": 19,
+      "precision": 0.4634,
+      "recall": 0.5429,
+      "f1": 0.5
+    },
+    {
+      "label_id": 98,
+      "label": "spices",
+      "source": "freiburg",
+      "coarse": "freiburg",
+      "support": 39,
+      "correct": 20,
+      "precision": 0.5405,
+      "recall": 0.5128,
+      "f1": 0.5263
+    }
+  ],
+  "top_20_confusions": [
+    {
+      "true_label": "Orange",
+      "pred_label": "Satsumas",
+      "count": 10,
+      "true_source": "klasson",
+      "pred_source": "klasson"
+    },
+    {
+      "true_label": "candy",
+      "pred_label": "chocolate",
+      "count": 9,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "tea",
+      "pred_label": "cereal",
+      "count": 8,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "candy",
+      "pred_label": "cereal",
+      "count": 7,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "cereal",
+      "pred_label": "cake",
+      "count": 7,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "cereal",
+      "pred_label": "rice",
+      "count": 7,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "chocolate",
+      "pred_label": "candy",
+      "count": 7,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "coffee",
+      "pred_label": "chocolate",
+      "count": 7,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "chocolate",
+      "pred_label": "coffee",
+      "count": 6,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "vinegar",
+      "pred_label": "oil",
+      "count": 6,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "Royal-Gala",
+      "pred_label": "Pink-Lady",
+      "count": 5,
+      "true_source": "klasson",
+      "pred_source": "klasson"
+    },
+    {
+      "true_label": "beans",
+      "pred_label": "jam",
+      "count": 5,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "cereal",
+      "pred_label": "tea",
+      "count": 5,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "chocolate",
+      "pred_label": "cereal",
+      "count": 5,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "coffee",
+      "pred_label": "jam",
+      "count": 5,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "jam",
+      "pred_label": "spices",
+      "count": 5,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "rice",
+      "pred_label": "flour",
+      "count": 5,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "tomato_sauce",
+      "pred_label": "jam",
+      "count": 5,
+      "true_source": "freiburg",
+      "pred_source": "freiburg"
+    },
+    {
+      "true_label": "Vine-Tomato",
+      "pred_label": "Regular-Tomato",
+      "count": 4,
+      "true_source": "klasson",
+      "pred_source": "klasson"
+    },
+    {
+      "true_label": "Yoggi-Vanilla-Yoghurt",
+      "pred_label": "Yoggi-Strawberry-Yoghurt",
+      "count": 4,
+      "true_source": "klasson",
+      "pred_source": "klasson"
+    }
+  ]
+}

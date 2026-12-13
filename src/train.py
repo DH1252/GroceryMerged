@@ -55,6 +55,20 @@ from src.model import (
 )
 
 
+def _safe_torch_save(obj: Any, path: Path, retries: int = 6) -> None:
+    """Atomically save a PyTorch checkpoint with retry for Windows file locks (error 1224)."""
+    tmp_path = path.with_suffix(path.suffix + ".tmp")
+    torch.save(obj, tmp_path)
+    for attempt in range(retries):
+        try:
+            os.replace(tmp_path, path)
+            return
+        except OSError:
+            if attempt == retries - 1:
+                raise
+            time.sleep(0.5 * (attempt + 1))
+
+
 def seed_everything(seed: int) -> None:
     random.seed(seed)
     np.random.seed(seed)
@@ -495,7 +509,7 @@ def train(args: argparse.Namespace) -> dict[str, Any]:
             best_source = cand_source
             best_epoch = epoch
             best_weights = ema.module.state_dict() if cand_source == "ema" else model.state_dict()
-            torch.save(
+            _safe_torch_save(
                 {
                     "epoch": epoch,
                     "best_source": best_source,
@@ -509,7 +523,7 @@ def train(args: argparse.Namespace) -> dict[str, Any]:
 
         if device.type == "cuda":
             torch.cuda.synchronize()
-        torch.save(
+        _safe_torch_save(
             {
                 "epoch": epoch,
                 "global_step": global_step,

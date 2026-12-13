@@ -1,0 +1,50 @@
+{
+  "note": "",
+  "started_at_utc": "2026-12-13T10:59:47+00:00",
+  "checkpoint": {
+    "path": "E:\\GroceryMerged\\outputs\\seresnext50_native_64\\best.pt",
+    "sha256": "2425d1fdc93bcc7117ecd2a8a0a6d6df117a4ffc77c9c23c86222d203c69f8f5",
+    "epoch": 36,
+    "weight_source": "ema"
+  },
+  "dataset": {
+    "data_dir": "E:\\GroceryMerged\\data_clean",
+    "manifest": "E:\\GroceryMerged\\data_clean\\test.csv",
+    "manifest_sha256": "5592654857a023635694e30ffe71428d0687b7ed6b3d76c0e203d417226c1d9f",
+    "classes_csv": "E:\\GroceryMerged\\data_clean\\classes.csv",
+    "classes_sha256": "c809b3f20d31ac526ee23131a61730721eca896bf9a9cd8e3bd8a223314a5673",
+    "snapshot_csv": "test_data.csv",
+    "snapshot_sha256": "ae06ff8a5bd963c9be2c6aa7918b7bea24ee3aa3d1a9560c89d4cac0d78c49b5",
+    "images_sha256": "7575172afd644e7b06286bc55b2ca34c457a26bf1a261acaea33b0c036c48429",
+    "samples": 989,
+    "offline_augmented": 0,
+    "by_source": {
+      "freiburg": 446,
+      "klasson": 543
+    }
+  },
+  "settings": {
+    "model": "seresnext50_32x4d.racm_in1k",
+    "eval_img_size": 64,
+    "eval_crop_mode": "squash",
+    "norm_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "norm_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "batch_size": 32,
+    "num_workers": 0,
+    "pin_memory": false,
+    "amp_resolved": "torch.bfloat16",
+    "device": "AMD Radeon RX 9070",
+    "amp_requested": "bf16",
+    "tta": false
+  },
+  "status": "complete",
+  "completed_at_utc": "2026-12-13T11:35:42+00:00"
+}

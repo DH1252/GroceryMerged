@@ -1,0 +1,110 @@
+{
+  "note": "Baseline at 256 train and 288 eval",
+  "started_at_utc": "2026-12-13T08:07:26+00:00",
+  "model": "seresnext50_32x4d.racm_in1k",
+  "pretrained": true,
+  "num_classes": 104,
+  "data_dir": "data_clean",
+  "split_prefix": "splits_store_disjoint/merged_",
+  "train_csv": "data_clean\\splits_store_disjoint\\merged_train.csv",
+  "val_csv": "data_clean\\splits_store_disjoint\\merged_val.csv",
+  "test_csv": "data_clean\\splits_store_disjoint\\merged_test.csv",
+  "classes_csv": "data_clean\\splits_store_disjoint\\merged_classes.csv",
+  "datasets": {
+    "train": {
+      "data_dir": "E:\\GroceryMerged\\data_clean",
+      "manifest": "E:\\GroceryMerged\\data_clean\\splits_store_disjoint\\merged_train.csv",
+      "manifest_sha256": "89d4fca59a088be54537815674dc448aa150084beeec3654d905ca2bc4bd1d4d",
+      "classes_csv": "E:\\GroceryMerged\\data_clean\\splits_store_disjoint\\merged_classes.csv",
+      "classes_sha256": "c809b3f20d31ac526ee23131a61730721eca896bf9a9cd8e3bd8a223314a5673",
+      "snapshot_csv": "train_data.csv",
+      "snapshot_sha256": "79d6102a7ae105bdc891503f34fce701d0977735737425875deb039237651821",
+      "images_sha256": "a7ce1776deabbd8fe2b3f1fb35ca06779086cf23a41324a7687593b2d503a998",
+      "samples": 5624,
+      "offline_augmented": 0,
+      "by_source": {
+        "freiburg": 3129,
+        "klasson": 2495
+      }
+    },
+    "val": {
+      "data_dir": "E:\\GroceryMerged\\data_clean",
+      "manifest": "E:\\GroceryMerged\\data_clean\\splits_store_disjoint\\merged_val.csv",
+      "manifest_sha256": "b1160b3112d97284c90c6b207c18d71f38f948ba6df6b515f6faebca672d7c62",
+      "classes_csv": "E:\\GroceryMerged\\data_clean\\splits_store_disjoint\\merged_classes.csv",
+      "classes_sha256": "c809b3f20d31ac526ee23131a61730721eca896bf9a9cd8e3bd8a223314a5673",
+      "snapshot_csv": "val_data.csv",
+      "snapshot_sha256": "9f0b885eef4e853099e8f954afdfdef9b31ad4f3e8c6548d847106bd5fda8ba9",
+      "images_sha256": "cc1f4e660065e1f5537c08e9c573838eed10f40925e798ecc191c1fcd1075bd2",
+      "samples": 1335,
+      "offline_augmented": 0,
+      "by_source": {
+        "freiburg": 894,
+        "klasson": 441
+      }
+    },
+    "test": {
+      "data_dir": "E:\\GroceryMerged\\data_clean",
+      "manifest": "E:\\GroceryMerged\\data_clean\\splits_store_disjoint\\merged_test.csv",
+      "manifest_sha256": "86486a818b8faa5252c28866c128c9bfa20c5dff959e41ad1ed1554a7cb1b6bd",
+      "classes_csv": "E:\\GroceryMerged\\data_clean\\splits_store_disjoint\\merged_classes.csv",
+      "classes_sha256": "c809b3f20d31ac526ee23131a61730721eca896bf9a9cd8e3bd8a223314a5673",
+      "snapshot_csv": "test_data.csv",
+      "snapshot_sha256": "d8305a8db97f2e45fabbaad98adca15adddb7cbb2ab900c54376cab72b5ada31",
+      "images_sha256": "ee78952157a26402f51ab9a94e21096f4b83f85a9ecb627550a13762ec298cea",
+      "samples": 2931,
+      "offline_augmented": 0,
+      "by_source": {
+        "freiburg": 446,
+        "klasson": 2485
+      }
+    }
+  },
+  "include_aug": false,
+  "train_samples": 5624,
+  "val_samples": 1335,
+  "test_samples": 2931,
+  "epochs": 40,
+  "warmup_epochs": 3,
+  "cooldown_epochs": 5,
+  "batch_size": 32,
+  "grad_accum": 2,
+  "effective_batch_size": 64,
+  "max_steps_per_epoch": null,
+  "num_workers": 0,
+  "pin_memory": false,
+  "sync_step": true,
+  "resumed_from": null,
+  "resume_checkpoint_sha256": null,
+  "img_size": 256,
+  "train_crop_mode": "random",
+  "eval_img_size": 288,
+  "eval_crop_mode": "squash",
+  "lr": 0.00015,
+  "head_lr_mult": 10.0,
+  "weight_decay": 0.01,
+  "drop_rate": 0.2,
+  "drop_path_rate": 0.1,
+  "ema_decay": 0.995,
+  "sampler": "sqrt",
+  "sampler_power": 0.5,
+  "mixup": 0.2,
+  "cutmix": 0.5,
+  "mixup_prob": 0.5,
+  "label_smoothing": 0.1,
+  "grad_clip": 1.0,
+  "amp": "bf16",
+  "amp_resolved": "torch.bfloat16",
+  "device": "AMD Radeon RX 9070",
+  "norm_mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "norm_std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "seed": 42
+}
